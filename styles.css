@@ -1,0 +1,144 @@
+:root {
+  color-scheme: dark;
+  --ink: #091d29; --deep: #174a52; --teal: #3f8f8a; --sulfur: #e9d77c;
+  --marble: #f1ecda; --brass: #f3d67a; --door: #4a1a5e; --neon: #ff2e74;
+  --display: "Bodoni Moda", "Didot", "Bodoni MT", serif;
+  --text: "Chakra Petch", "Trebuchet MS", sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; margin: 0; }
+body { background: #062b2c; color: var(--marble); font: 500 17px/1.5 var(--text); overflow-x: clip; }
+ul { list-style: none; padding: 0; }
+img { display: block; max-width: 100%; }
+a:focus-visible, h2:focus-visible { outline: 3px solid var(--neon); outline-offset: 3px; }
+
+/* Sky */
+.sky {
+  --hang: clamp(76px, 8.7vw, 174px); /* room for the hanging charms */
+  position: relative; height: calc(clamp(330px, 31vw, 620px) + var(--hang)); overflow: hidden;
+  background:
+    repeating-linear-gradient(#00000059 0 1px, transparent 1px 5px),
+    linear-gradient(#07040b, #0c0713 55%, #160c22);
+}
+.sun { position: absolute; left: 50%; top: calc(34% + var(--hang) * .66); width: 74vw; aspect-ratio: 1; translate: -50% -50%; }
+.sun img { position: absolute; left: 29.5%; top: 29.5%; width: 41%; height: 41%; }
+.heavens { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: #e6c766; }
+.heavens .wheel { animation: turn 300s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.muse { position: absolute; left: 50%; translate: -42.2%; bottom: calc((100% - var(--hang)) * -.14); height: calc((100% - var(--hang)) * 1.12); width: auto; max-width: none; }
+.orbits { opacity: .7; position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--marble); stroke-width: 1.25; }
+.orbits .hot { stroke: var(--neon); stroke-width: 2; }
+.friends { position: absolute; inset: var(--hang) 3vw 0; display: flex; justify-content: space-between; align-items: center; }
+.friends li { flex: 0 0 clamp(220px, 27.5vw, 550px); display: grid; justify-items: center; }
+.face { position: relative; width: 100%; aspect-ratio: 1; }
+.face img { position: absolute; }
+.face::before { content: ""; position: absolute; inset: -14%; background: radial-gradient(closest-side, #e9d77c80 55%, #e9d77c2e 78%, transparent); }
+/* The photo sits just under the gilded rim, 60% of the border artwork. */
+.face .photo { inset: 20%; width: 60%; height: 60%; border-radius: 50%; object-fit: cover; background: var(--deep); box-shadow: 0 0 0 1vw #3a130b; }
+.face .ring { inset: 0; width: 100%; }
+.plaque {
+  position: relative; margin-top: -4.5%; padding: 2px 12px; background: var(--brass); color: var(--ink);
+  font-weight: 600; font-size: clamp(14px, 1.15vw, 19px); box-shadow: 0 0 0 1.5px var(--ink), 3px 3px 0 1.5px #091d2999;
+}
+
+.friends .plaque { font: 400 clamp(17px, calc(1.15vw + 2.7px), 22px)/1.4 "Uncial Antiqua", var(--display); padding: 2px 16px 3px; }
+
+/* Entablature */
+header { position: relative; background: repeating-linear-gradient(#091d2924 0 1px, transparent 1px 4px) var(--marble); color: var(--ink); }
+.cornice { height: clamp(48px, 6.4vw, 124px); background: url(img/cornice.webp) 50% 0 / auto 100% repeat-x; }
+/* The title is a picture of carved marble (its words are in the alt text). */
+h1 { font-size: 0; position: relative; }
+h1 img { width: 100%; height: auto; }
+/* Crimson spray paint over the stone; multiply lets the marble show through. */
+.spray { position: absolute; inset: 0; mix-blend-mode: multiply; }
+
+/* Arcade */
+.bays {
+  --end: 3vw; /* shows the outer half of the end columns */
+  --attic: 14vw; /* the dark gallery the muses stand in */
+  display: grid; grid-template-columns: repeat(5, 1fr); padding: 0 var(--end); overflow: hidden;
+  background: repeating-linear-gradient(#00000059 0 1px, transparent 1px 5px), #110919;
+}
+.bays li { position: relative; padding-top: var(--attic); }
+.bays li:first-child::before, .bays li:nth-child(4)::before { content: ""; position: absolute; left: -100vw; right: -100vw; top: calc(var(--attic) - .5vw); height: .5vw; background: var(--marble); border-bottom: 1px solid var(--ink); }
+.statue { position: absolute; z-index: 1; top: calc(var(--attic) - 13.2vw); height: 13.2vw; width: auto; max-width: none; translate: -50%; pointer-events: none; }
+.statue.left { left: 0; } .statue.right { left: 100%; }
+.statue[src*="clio"] { display: none; }
+.end { position: absolute; top: var(--attic); bottom: 0; width: var(--end); background: url(img/bay.webp) 100% 0 / auto 100%; }
+.end.left { right: 100%; } .end.right { left: 100%; background-position: 0 0; }
+.end.phone { display: none; }
+.bay { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--ink); color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.stone { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.opening { position: absolute; left: 18.2%; top: 14.8%; width: 63.6%; height: 85.2%; perspective: 60vw; background: radial-gradient(60% 50% at 50% 62%, #fff, #ff9dbd 30%, var(--neon) 62%, #4b0a31); }
+.leaf { position: absolute; top: 0; bottom: 0; width: 50%; background: url(img/door.webp) 0 0 / 200% 100%; transition: transform .8s cubic-bezier(.6, 0, .3, 1); }
+.leaf.l { left: 0; transform-origin: 0 50%; z-index: 1; }
+.leaf.r { right: 0; background-position: 100% 0; transform-origin: 100% 50%; }
+.opening::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(100deg, #1a0310b0, transparent 26%), linear-gradient(#1a0310b0, transparent 24%); transition: opacity .5s; }
+.leaf .latch { position: absolute; left: 100%; top: 50%; width: 176%; translate: -50% -50%; }
+.bay .plaque { position: absolute; left: 50%; bottom: 5.5%; translate: -50%; margin: 0; white-space: nowrap; }
+.bay:focus-visible { outline-offset: -5px; }
+.bay:hover .plaque, .bay:focus-visible .plaque { background: var(--neon); color: #fff; }
+
+/* Latches: stacked layers on a square */
+.latch { aspect-ratio: 1; filter: drop-shadow(5px 6px 0 #1a0310a0); }
+.latch > * { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transition: rotate .6s cubic-bezier(.6, 0, .2, 1.25), scale .5s, translate .5s; }
+.latch .iris { fill: none; stroke: var(--neon); }
+.iris g { transition: translate .15s; }
+.iris .pupil { fill: var(--ink); stroke: #ffc2d6; stroke-width: .03; transition: r .5s; }
+.latch .hand { transform-origin: 50% 13%; scale: 1.16; translate: 0 -3%; }
+.latch .key { scale: 1.12; }
+.latch .strings { stroke: var(--neon); stroke-width: .035; stroke-linecap: round; }
+.strings line { transition: translate .6s, opacity .6s; }
+.latch .behind { scale: .86; }
+.frame-dark { border-radius: 50%; background: radial-gradient(closest-side, var(--deep) 74%, transparent 75%); scale: .9; }
+
+.bay:hover .pupil, .bay:focus-visible .pupil { r: .2px; }
+.bay:hover .hand, .bay:focus-visible .hand { rotate: 14deg; }
+.bay:hover .key, .bay:focus-visible .key { rotate: -24deg; }
+.bay:hover .strings line, .bay:focus-visible .strings line { translate: calc(var(--k) * .035px); }
+.bay:hover .dial, .bay:focus-visible .dial { rotate: 30deg; }
+
+.unlatch .pupil { r: .36px !important; }
+.unlatch .hand { rotate: 0deg !important; animation: knock .65s; }
+@keyframes knock { 0%, 50% { rotate: 14deg; } 25% { rotate: 44deg; } 75% { rotate: 34deg; } 100% { rotate: 0deg; } }
+.unlatch .key { rotate: -90deg !important; }
+.unlatch .strings line { translate: calc(var(--k) * .16px) !important; }
+.unlatch .dial { rotate: 180deg !important; }
+.open .leaf.l { transform: rotateY(-104deg); }
+.open .leaf.r { transform: rotateY(104deg); }
+.open .opening::after { opacity: 0; }
+
+.steps i { display: block; height: clamp(14px, 1.9vw, 34px); border-top: 2px solid #fffbe9; border-bottom: clamp(4px, .6vw, 10px) solid var(--ink); background: repeating-linear-gradient(#091d2940 0 1px, transparent 1px 4px) #d5d6c4; }
+.steps i:nth-child(2) { background-color: #a9beb2; } .steps i:nth-child(3) { background-color: #6f9c98; }
+
+/* Boughs and charms above, the garden below; both pictures tile sideways. */
+.canopy { position: absolute; inset: 0 0 auto; height: clamp(130px, 12.8vw, 270px); background: url(img/canopy.webp) 50% 0 / auto 100% repeat-x; pointer-events: none; }
+.garden { position: relative; height: clamp(190px, 23vw, 460px); margin-top: clamp(-150px, -7.4vw, -58px); background: url(img/garden.webp) 50% 100% / auto 100% repeat-x; pointer-events: none; }
+
+/* Portal rooms */
+#room { position: fixed; inset: 0; z-index: 5; overflow: auto; display: grid; place-items: center; background: var(--deep); }
+#room[hidden] { display: none; }
+#room.enter { animation: enter .7s cubic-bezier(.5, 0, .2, 1); }
+@keyframes enter { from { clip-path: circle(0 at var(--x, 50%) var(--y, 60%)); } to { clip-path: circle(150% at var(--x, 50%) var(--y, 60%)); } }
+.tunnel { position: fixed; inset: 0; width: 100%; height: 100%; }
+.sign { position: relative; display: grid; justify-items: center; text-align: center; padding: 24px; width: min(420px, 100%); margin-top: 14vh; color: var(--ink); }
+.sign .latch { position: relative; width: min(210px, 30vh); }
+h2 { font: 800 clamp(42px, 5.4vw, 62px)/1.05 var(--display); font-optical-sizing: none; font-variation-settings: "opsz" 20; margin: 14px 0 8px; }
+.sign p { max-width: 17em; }
+.back { margin-top: 18px; padding: 11px 20px; background: var(--ink); color: var(--marble); font-weight: 600; text-decoration: none; }
+.back:hover { background: var(--door); }
+
+@media (max-width: 640px) {
+  .sky { height: auto; padding-top: 410px; }
+  .sun { top: 208px; width: 170vw; }
+  .muse { translate: -46%; bottom: auto; top: 94px; height: 390px; }
+  .friends { position: relative; inset: auto; flex-wrap: wrap; justify-content: center; gap: 0 1vw; padding: 10px 1vw 26px; }
+  .friends li { flex: 0 0 47vw; }
+  .bays { --end: 5.4vw; --attic: 24vw; grid-template-columns: repeat(6, 1fr); }
+  .statue { top: calc(var(--attic) - 22vw); height: 22vw; }
+  .statue[src*="clio"], .end.phone { display: block; }
+  .bays li { grid-column: span 2; }
+  .bays li:nth-child(n+4) { grid-column: span 3; }
+  .bays .plaque { font-size: 13px; padding: 1px 6px; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } }
+@media (min-width: 641px) and (max-width: 1000px) { .friends { inset: var(--hang) 1.5vw 0; } .friends li { flex-basis: 31.5vw; } }

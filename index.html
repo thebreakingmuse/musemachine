@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muse Machine Redux</title>
+<meta name="claude:search" content="Landing page for two friends. A faceless marble muse with a neon machine inside her head stands over a neoclassical arcade, between two portraits in ornate round borders, gilded antique frames wreathed in white datura flowers and roses. A garden of watching flowers and marble hands grows along the bottom, where a black cat with a white chest and a tabby cat stand in the grass, and zodiac charms hang from vines and branches at the top. Statues of the muses stand on the columns between five deep purple doors, which have their own latches (eye, hand, key, lyre, moon) and open into portal rooms. The Keepsakes door opens a dark, dreamy cosmos with drifting flotsam, where four portals (photos, videos, video messages, GIFs) lead to folders by year and month. The title is carved into weathered marble. Cyberpunk, surrealist and 19th century engraving style.">
+<meta name="theme-color" content="#0c0713">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,800&family=Chakra+Petch:wght@500;600&family=Uncial+Antiqua&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="keepsakes.css">
+</head>
+<body>
+<main id="arcade">
+  <section class="sky" aria-label="Friends">
+    <div class="sun"><svg class="heavens" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg><img src="img/sun.webp" width="1000" height="1000" alt=""></div>
+    <svg class="orbits" aria-hidden="true"></svg>
+    <img class="muse" src="img/muse.webp" width="900" height="1080" alt="A marble bust whose face has come away, showing a glowing machine inside her head">
+    <ul class="friends"></ul>
+    <div class="canopy"></div>
+  </section>
+  <header>
+    <div class="cornice"></div>
+    <h1><picture><source media="(max-width: 640px)" srcset="img/title-tall.webp" width="1000" height="760"><img src="img/title-wide.webp" width="2400" height="310" alt="Muse Machine Redux"></picture><picture class="spray"><source media="(max-width: 640px)" srcset="img/spray-tall.webp"><img src="img/spray-wide.webp" alt=""></picture></h1>
+  </header>
+  <nav aria-label="Portals"><ul class="bays"></ul></nav>
+  <div class="steps"><i></i><i></i><i></i></div>
+  <div class="garden"></div>
+</main>
+<section id="room" hidden aria-labelledby="room-name">
+  <svg class="tunnel" viewBox="-800 -500 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="sign">
+    <div class="latch"></div>
+    <h2 id="room-name" tabindex="-1"></h2>
+    <p>This room is empty for now. Photos and documents will hang here.</p>
+    <a class="back" href="#">Back to the doors</a>
+  </div>
+</section>
+<section id="realm-keepsakes" class="realm" hidden aria-labelledby="ks-name">
+  <div class="ks-sky" aria-hidden="true">
+    <img class="ks-nebula" src="img/ks-nebula.webp" alt="">
+    <canvas class="ks-stars"></canvas>
+    <div class="ks-far"></div>
+    <div class="ks-mask"><img src="img/ks-mask.webp" alt=""></div>
+    <div class="ks-near"></div>
+  </div>
+  <nav class="ks-trail" aria-label="Where you are"></nav>
+  <div class="ks-view"></div>
+  <dialog id="ks-viewer" aria-label="Keepsake">
+    <div class="ks-stage"></div>
+    <p class="ks-when"></p>
+    <button class="ks-prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+    <button class="ks-next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+    <button class="ks-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  </dialog>
+</section>
+<script src="content.js"></script>
+<script src="media.js"></script>
+<script src="main.js"></script>
+<script src="keepsakes.js"></script>
+</body>
+</html>
